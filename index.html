@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasmeen Kaur | Aspiring Physician</title>
+<meta name="description" content="Jasmeen Kaur: Hunter College biochemistry graduate and aspiring physician with experience in clinical research, patient advocacy, and community service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2733;
+    --muted: #5b6876;
+    --line: #e3e7ec;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --accent: #2f6f73;
+    --accent-soft: #e6f0ef;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251,250,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  .links { display: flex; gap: 20px; list-style: none; }
+  .links a { color: var(--muted); font-size: .9rem; font-weight: 500; }
+  .links a:hover { color: var(--accent); text-decoration: none; }
+  .menu-btn { display: none; background: none; border: 0; font-size: 1.5rem; cursor: pointer; color: var(--ink); }
+
+  .hero { padding: 88px 0 64px; }
+  .hero .wrap.top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; margin-bottom: 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 18px; }
+  .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 34em; margin-bottom: 28px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: .95rem; border: 1.5px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { color: var(--accent); }
+  .btn:hover { text-decoration: none; opacity: .9; }
+  .photo { aspect-ratio: 4/5; border-radius: 16px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-size: .9rem; overflow: hidden; border: 1px solid var(--line); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .stat { background: var(--card); padding: 22px 16px; text-align: center; }
+  .stat b { display: block; font-family: "Fraunces", serif; font-size: 1.8rem; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: .85rem; }
+
+  section { padding: 72px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head h2 { font-size: 2rem; margin-bottom: 6px; }
+  .sec-head p { color: var(--muted); }
+  h3.sub { font-size: 1.25rem; margin: 40px 0 18px; color: var(--muted); }
+
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+  .about p { margin-bottom: 14px; }
+  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; font-family: "Fraunces", serif; font-size: 1.2rem; color: var(--ink); align-self: start; }
+
+  .entries { display: grid; gap: 18px; }
+  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-content: start; }
+  section.alt .entry { background: var(--bg); }
+  .entry h3 { font-size: 1.15rem; }
+  .entry .org { color: var(--accent); font-weight: 500; font-size: .95rem; }
+  .entry .date { color: var(--muted); font-size: .88rem; white-space: nowrap; text-align: right; }
+  .entry .hours { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; margin-top: 6px; }
+  .entry ul { grid-column: 1 / -1; margin: 10px 0 0 18px; color: var(--muted); }
+  .entry li { margin-bottom: 4px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 99px; font-size: .9rem; }
+  section.alt .tag { background: var(--bg); }
+  .tag.hl { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
+
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 32em; margin: 0 auto 26px; }
+  .contact .btns { justify-content: center; }
+
+  footer { text-align: center; padding: 28px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .links.open { display: flex; }
+    .links a { display: block; padding: 14px 24px; }
+    .menu-btn { display: block; }
+    .hero { padding: 48px 0 48px; }
+    .hero .wrap.top, .about, .grid2 { grid-template-columns: 1fr; }
+    .photo { max-width: 320px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .entry { grid-template-columns: 1fr; }
+    .entry .date { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Jasmeen Kaur</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#clinical">Clinical</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap top">
+    <div>
+      <p class="eyebrow">Aspiring Physician</p>
+      <h1>Jasmeen Kaur</h1>
+      <p class="lead">Biochemistry graduate of Hunter College and Yalow Honors Scholar. Clinical researcher at NYU Langone and Mount Sinai, dedicated to patient-centered care and reducing health disparities in New York's communities.</p>
+      <div class="btns">
+        <a class="btn primary" href="resume.pdf" target="_blank">Download CV</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="photo">
+      <!-- Replace with: <img src="photo.jpg" alt="Jasmeen Kaur"> -->
+      Add a professional photo
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>1,000+</b><span>Patients enrolled in clinical trials</span></div>
+      <div class="stat"><b>600+</b><span>Clinical research hours</span></div>
+      <div class="stat"><b>200+</b><span>Hospital volunteer hours</span></div>
+      <div class="stat"><b>1,000+</b><span>Community service hours</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>About Me</h2></div>
+    <div class="about">
+      <div>
+        <p>My path to medicine started at Mount Sinai Hospital, where I joined the Youth Advisory Council as a founding member and helped clinicians understand what a hospital stay feels like from the patient's side. Since then I have enrolled more than 1,000 patients into clinical trials in the Emergency Department, worked with veterans in NYU Langone's MOTIVATE Lab, and studied how socioeconomic status shapes lung cancer rates across New York City.</p>
+        <p>Outside the hospital, I have spent more than a decade teaching Punjabi and Sikh history to children, supervising college-access coaches who help thousands of NYC students enroll in college, and supporting people in crisis as a Crisis Text Line counselor. I want to become a physician who pairs strong science with the listening and advocacy that patients and families deserve.</p>
+      </div>
+      <blockquote class="quote">"Every patient's experience should shape how we care for the next one."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><h2>Education</h2></div>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3>B.A. in Biochemistry, Minor in English</h3>
+          <div class="org">Hunter College, The City University of New York</div>
+        </div>
+        <div class="date">December 2021</div>
+        <ul>
+          <li>Yalow Honors Scholarship Program</li>
+          <li>Dean's List, 2018 – 2021</li>
+          <li>Outstanding Student Leader, 2020 – 2021</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>High School Diploma</h3>
+          <div class="org">High School for Construction Trades, Engineering and Architecture</div>
+        </div>
+        <div class="date"></div>
+        <ul>
+          <li>National Honor Society · Platinum Honor Roll</li>
+          <li>Awards for Excellence in Chemistry, Trigonometry, and Architecture</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research</h2><p>Clinical and population-health research with patients across New York City.</p></div>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3>Research Intern</h3>
+          <div class="org">MOTIVATE Research Lab, NYU Langone Health</div>
+        </div>
+        <div class="date">Mar 2023 – Present</div>
+        <ul>
+          <li>Independently conducted enrollment, 6-month, and 12-month study visits for 80+ veterans, including body measurements and REDCap surveys, with documentation in CPRS and VistA.</li>
+          <li>Training as a WOOP Interventionist to lead baseline visits; shadowed six full baseline visits.</li>
+          <li>Consistently met monthly enrollment targets through 40+ daily recruitment calls and structured retention follow-up.</li>
+          <li>Collected data through phone screeners, surveys, and medical record reviews on obesity-related health behaviors.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Chief Research Associate &amp; Student Research Associate</h3>
+          <div class="org">Emergency Department, Mount Sinai Hospital</div>
+          <span class="hours">600+ hours</span>
+        </div>
+        <div class="date">Jul 2018 – Oct 2020</div>
+        <ul>
+          <li>Enrolled over 1,000 Emergency Department patients into a range of clinical trials.</li>
+          <li>Promoted to Chief Research Associate: built shift schedules, ran training workshops, coordinated shadowing shifts, and managed incoming associates.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Biomedical Research Student &amp; Team Leader</h3>
+          <div class="org">Mentoring in Medicine Research Program</div>
+        </div>
+        <div class="date">Jul 2022 – Present</div>
+        <ul>
+          <li>Led a quantitative study of socioeconomic effects on lung cancer across New York City's five boroughs.</li>
+          <li>Collected and analyzed survey data from 150+ participants and designed the project process with the team and PI.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Presentations &amp; Publications</h3>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3>"How Socioeconomic Status Will Affect New York's Lung Cancer Rates"</h3>
+          <div class="org">Poster Presentation, Mentoring in Medicine Research Lab</div>
+        </div>
+        <div class="date">August 2023</div>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Published Author</h3>
+          <div class="org">Mount Sinai Hospital Reflection Magazine</div>
+        </div>
+        <div class="date"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clinical">
+  <div class="wrap">
+    <div class="sec-head"><h2>Clinical &amp; Patient Advocacy</h2><p>Shadowing, hospital service, and direct support for people in need.</p></div>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3>Founding Council Member</h3>
+          <div class="org">Youth Advisory Council, Mount Sinai Hospital</div>
+          <span class="hours">200+ hours</span>
+        </div>
+        <div class="date">Aug 2014 – Present</div>
+        <ul>
+          <li>Advise clinicians and staff on pediatric unit policies and on how to comfort patients and families during hospital stays.</li>
+          <li>Shadow physicians and give feedback on communication with patients and families.</li>
+          <li>Led projects including music therapy and flu shot events; main speaker at a press conference on patient experience.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Shadowing Student</h3>
+          <div class="org">Dr. Singh, D.O., Internal Medicine · Flushing Hospital Medical Center &amp; South Shore University Hospital</div>
+        </div>
+        <div class="date">Jun 2021 – Present</div>
+        <ul>
+          <li>Joined morning rounds in the Geriatrics Unit and observed the prevention, diagnosis, and management of chronic conditions.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Volunteer Crisis Counselor</h3>
+          <div class="org">Crisis Text Line</div>
+        </div>
+        <div class="date">Jan 2023 – Present</div>
+        <ul>
+          <li>Provide text-based crisis support using active listening, de-escalation, and structured risk assessment, escalating to supervisors for high-risk situations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="service" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>Teaching &amp; Service</h2></div>
+    <div class="grid2">
+      <div class="entry">
+        <div>
+          <h3>Tutor</h3>
+          <div class="org">Mount Sinai CALM Program</div>
+        </div>
+        <div class="date">Apr 2026 – Present</div>
+        <ul><li>Tutor and mentor children of healthcare workers, adapting instruction for students with 504 accommodations and neurodiverse learners.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Teacher</h3>
+          <div class="org">Sikh Center Summer &amp; Winter Camps</div>
+          <span class="hours">1,000+ hours</span>
+        </div>
+        <div class="date">Sep 2012 – Present</div>
+        <ul><li>Teach students ages 5–18 to read and write Punjabi and Gurmukhi, along with Sikh history, Gatka, and Kirtan.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Active Member</h3>
+          <div class="org">American Red Cross</div>
+        </div>
+        <div class="date">Sep 2017 – Present</div>
+        <ul><li>Support community health events and outreach, including Breast Cancer Awareness Walks.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Homework Helper &amp; Library Aide</h3>
+          <div class="org">Library Volunteer</div>
+        </div>
+        <div class="date">Sep 2014 – May 2022</div>
+        <ul><li>Helped students from 4th grade through college with homework and served as an interpreter for library patrons.</li></ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Work Experience</h3>
+    <div class="grid2">
+      <div class="entry">
+        <div>
+          <h3>Pod Supervisor</h3>
+          <div class="org">College and Career Bridge for All / Winter Bridge (CUNY &amp; NYC DOE)</div>
+        </div>
+        <div class="date">Apr 2018 – Present</div>
+        <ul>
+          <li>Supervise 16 coaches, each supporting a caseload of 400+ graduating seniors.</li>
+          <li>Helped coaches matriculate 6,720 students into college for Spring 2023.</li>
+          <li>Promoted from Bridge Coach to Senior Coach to Supervisor.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Page</h3>
+          <div class="org">Queens Public Library, Lefferts Branch</div>
+        </div>
+        <div class="date">Jun 2022 – Present</div>
+        <ul><li>Helped implement an improved shelving system for Adult Services and assist a diverse community of patrons.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head"><h2>Leadership &amp; Activities</h2></div>
+    <div class="grid2">
+      <div class="entry">
+        <div>
+          <h3>President</h3>
+          <div class="org">Sikh Student Association, Hunter College</div>
+        </div>
+        <div class="date">Sep 2017 – Present</div>
+        <ul><li>Rose from Secretary to Vice President to President; hosted a Langar community meal and cultural events for the Hunter community.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Event Coordinator</h3>
+          <div class="org">Pre-Health Organization, Hunter College</div>
+        </div>
+        <div class="date">Sep 2017 – Present</div>
+        <ul><li>Coordinated MCAT practice sessions and physician networking events; supported the Pre-Professional Advising Center.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Secretary</h3>
+          <div class="org">Francophone Culture and Language Club</div>
+        </div>
+        <div class="date">Sep 2018 – Present</div>
+        <ul><li>Organized events on Francophone language and culture and kept the club's records.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Founding Member</h3>
+          <div class="org">Project HN140, Hunter College</div>
+        </div>
+        <div class="date">Sep 2017 – Dec 2021</div>
+        <ul><li>Co-created an initiative to redesign the Scholars Lounge into a better study space for students.</li></ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Secretary</h3>
+          <div class="org">SkillsUSA</div>
+        </div>
+        <div class="date">Sep 2015 – Jun 2017</div>
+        <ul><li>Won 1st place in the CPR / First Aid and Quiz Bowl competitions.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills &amp; Certifications</h2></div>
+    <h3 class="sub" style="margin-top:0">Certifications</h3>
+    <div class="tags">
+      <span class="tag hl">Certified Phlebotomy Technician</span>
+      <span class="tag hl">Certified EKG Technician</span>
+      <span class="tag hl">CPR / First Aid</span>
+      <span class="tag hl">Narrative Medicine</span>
+      <span class="tag hl">Conscientious Clinician Program</span>
+    </div>
+    <h3 class="sub">Clinical &amp; Research</h3>
+    <div class="tags">
+      <span class="tag">Epic EHR</span>
+      <span class="tag">REDCap</span>
+      <span class="tag">CPRS / VistA</span>
+      <span class="tag">Pipetting</span>
+      <span class="tag">Distillation</span>
+      <span class="tag">NMR</span>
+      <span class="tag">Microscopy &amp; Lab Equipment</span>
+    </div>
+    <h3 class="sub">Languages</h3>
+    <div class="tags">
+      <span class="tag">Punjabi (Fluent)</span>
+      <span class="tag">Hindi (Fluent)</span>
+      <span class="tag">Urdu (Fluent)</span>
+      <span class="tag">Spanish (Basic)</span>
+    </div>
+    <h3 class="sub">Technical</h3>
+    <div class="tags">
+      <span class="tag">Microsoft Office</span>
+      <span class="tag">Adobe Photoshop</span>
+      <span class="tag">HTML5</span>
+      <span class="tag">AutoCAD &amp; ArchiCAD</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Get in Touch</h2></div>
+    <p>I'm always happy to connect with physicians, researchers, and fellow pre-health students.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:jasmeen.kaur5280@gmail.com">jasmeen.kaur5280@gmail.com</a>
+      <!-- Add her LinkedIn if she has one:
+      <a class="btn ghost" href="https://www.linkedin.com/in/your-profile" target="_blank">LinkedIn</a> -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> Jasmeen Kaur
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
