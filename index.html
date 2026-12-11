@@ -45,7 +45,7 @@
   .btn.primary { background: var(--accent); color: #fff; }
   .btn.ghost { color: var(--accent); }
   .btn:hover { text-decoration: none; opacity: .9; }
-  .photo { aspect-ratio: 4/5; border-radius: 16px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-size: .9rem; overflow: hidden; border: 1px solid var(--line); }
+  .photo { aspect-ratio: 1/1; max-width: 400px; justify-self: center; width: 100%; border-radius: 16px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-size: .9rem; overflow: hidden; border: 1px solid var(--line); }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -132,8 +132,7 @@
       </div>
     </div>
     <div class="photo">
-      <!-- Replace with: <img src="photo.jpg" alt="Jasmeen Kaur"> -->
-      Add a professional photo
+      <img src="photo.jpg" alt="Headshot of Jasmeen Kaur">
     </div>
   </div>
   <div class="wrap">
